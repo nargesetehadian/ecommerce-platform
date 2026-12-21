@@ -39,3 +39,6 @@ class RegisterForm(forms.Form):
     password= forms.CharField(  widget=forms.PasswordInput(
         attrs={'class': 'form-control rounded-3 py-2'}
     ))
+
+class VerifyCode(forms.Form):
+    code= forms.CharField(max_length=4)

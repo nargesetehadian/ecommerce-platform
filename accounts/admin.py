@@ -2,7 +2,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin 
 from .forms import UserChangeForm , UserCreationForm
 from django.contrib.auth.models import  Group
-from .models import User
+from .models import User , otp_Code
 
 # Register your models here.
 class UserAdmin(BaseUserAdmin):
@@ -26,3 +26,7 @@ class UserAdmin(BaseUserAdmin):
 
 admin.site.unregister(Group)
 admin.site.register(User , UserAdmin)
+
+@admin.register(otp_Code)
+class otp_CodeAdmin(admin.ModelAdmin):
+    list_display=["phone_number" , "code" , "created_at"]
