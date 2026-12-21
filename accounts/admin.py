@@ -1,4 +1,28 @@
 from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin 
+from .forms import UserChangeForm , UserCreationForm
+from django.contrib.auth.models import  Group
+from .models import User
 
 # Register your models here.
-admin.site.register('account')
+class UserAdmin(BaseUserAdmin):
+    form= UserChangeForm
+    add_form= UserCreationForm
+
+    list_display= ["full_name" , "email" , "phone_number" , "is_admin"]
+    list_filter= ["is_admin" , "is_active"]
+
+    fieldsets= [
+        [None , {"fields": ["full_name" , "email" , "phone_number"]}],
+        ["permisions" , {"fields": ["is_active" , "is_admin" , "last_login" , "is_staff"]}]
+    ]
+
+    add_fieldsets= [
+        [None , {"fields": ["phone_number" , "full_name" , "email" , "password1" , "password2"]}]
+    ]
+    filter_horizontal= []
+    ordering= ["full_name"]
+    search_fields= ["full_name" , "phone_number"]
+
+admin.site.unregister(Group)
+admin.site.register(User , UserAdmin)
