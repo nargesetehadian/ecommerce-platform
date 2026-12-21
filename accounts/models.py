@@ -21,3 +21,12 @@ class User(AbstractBaseUser , PermissionsMixin):
     
     def has_module_perms(self, app_label):
         return True
+
+
+class otp_Code(AbstractBaseUser):
+    phone_number= models.CharField(max_length=11)
+    code= models.PositiveSmallIntegerField()
+    created_at= models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.phone_number}-{self.code}-{self.created_at}"

@@ -33,7 +33,9 @@ class UserChangeForm(forms.ModelForm):
 
 
 class RegisterForm(forms.Form):
-    phone_number= forms.CharField(max_length=11)
-    email= forms.EmailField()
-    full_name= forms.CharField(max_length=200)
-    password= forms.CharField(widget=forms.PasswordInput)
+    phone_number= forms.CharField(max_length=11 , widget=forms.TextInput(attrs={'class': 'form-control rounded-3 py-2'}))
+    email= forms.EmailField(widget=forms.EmailInput(attrs={'class': 'form-control rounded-3 py-2'}))
+    full_name= forms.CharField(max_length=200 ,  widget=forms.TextInput(attrs={'class': 'form-control rounded-3 py-2'}))
+    password= forms.CharField(  widget=forms.PasswordInput(
+        attrs={'class': 'form-control rounded-3 py-2'}
+    ))
