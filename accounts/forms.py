@@ -31,4 +31,9 @@ class UserChangeForm(forms.ModelForm):
         model=  User
         fields=('email' , 'phone_number' , 'full_name' , 'password' , 'last_login')
 
-        
+
+class RegisterForm(forms.Form):
+    phone_number= forms.CharField(max_length=11)
+    email= forms.EmailField()
+    full_name= forms.CharField(max_length=200)
+    password= forms.CharField(widget=forms.PasswordInput)
