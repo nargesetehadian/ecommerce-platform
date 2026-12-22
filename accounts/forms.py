@@ -40,5 +40,17 @@ class RegisterForm(forms.Form):
         attrs={'class': 'form-control rounded-3 py-2'}
     ))
 
+    def clean_phone(self):
+        phone= self.cleaned_data['phone_number']
+        user= User.objects.filter(phone_number= phone).exists()
+        if user:
+            raise ValidationError("this phone alredy exists")
+
+    def clean_email(self):
+        email= self.cleaned_data['email']
+        user= User.objects.filter(email=email).exists()
+        if user:
+            ValidationError("this email already exists")
+
 class VerifyCode(forms.Form):
     code= forms.CharField(max_length=4)

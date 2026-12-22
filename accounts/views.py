@@ -3,7 +3,10 @@ from django.views import View
 import random
 from . forms import RegisterForm , VerifyCode
 from utils import send_otp_code
-from .models import otp_Code
+from .models import otp_Code , User
+from django.contrib import  messages
+from django.utils import timezone
+from datetime import timedelta
 # Create your views here.
 
 class RegisterView(View):
@@ -25,7 +28,7 @@ class RegisterView(View):
                 "full_name": form.cleaned_data["full_name"],
                 "password": form.cleaned_data["password"]
             }
-            return redirect("accounts:verify_code")
+            return redirect("accounts:verify")
         return redirect("home:home")
     
 class UserRegisterationVerifyCodeView(View):
@@ -35,7 +38,21 @@ class UserRegisterationVerifyCodeView(View):
         return  render (request , "accounts/verify.html" , {'form':form})
 
     def post(self , request):
+        user_session= request.session["user_registeration_info"]
+        code_instance= otp_Code.objects.get(phone_number= user_session['phone_number'])
         form= self.verify_code(request.POST)
         if form.is_valid():
-            pass
+            cd= form.cleaned_data
+            if cd['code'] != code_instance.code and code_instance.created_at + :
+                User.objects.create_user(user_session['phone_number'] , user_session['email'] ,
+                                          user_session['full_name'] , user_session['password'])
+
+                code_instance.delete()
+                messages.success(request , "you registered")
+            else:
+                messages.error(request , "this code is wrong" , "danger")
+                return redirect("accounts:register")
+
+                
+
 
