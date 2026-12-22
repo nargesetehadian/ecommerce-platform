@@ -38,6 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'accounts',
+    'products',
+
 ]
 
 MIDDLEWARE = [
@@ -122,7 +124,8 @@ AUTH_USER_MODEL= "accounts.User"
 
 STATIC_URL = '/static/'
 TEMPLATES_URL = '/templates/'
-
+MEDIA_ROOT= BASE_DIR/'media' 
+MEDIA_URL= '/media/'
 # Default primary key field type
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
