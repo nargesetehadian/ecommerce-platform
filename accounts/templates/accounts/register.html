@@ -1,0 +1,96 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container min-vh-100 d-flex align-items-center justify-content-center py-5">
+
+    <div class="row justify-content-center w-100">
+        <div class="col-12 col-md-8 col-lg-5">
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <span class="badge bg-dark rounded-pill px-3 py-2 mb-3">
+                            CREATE ACCOUNT
+                        </span>
+
+                        <h2 class="fw-bold text-dark mb-2">
+                            Join Our Store
+                        </h2>
+
+                        <p class="text-secondary mb-0">
+                            Create your account and enjoy shopping.
+                        </p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger rounded-3">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-dark">
+                                Full Name
+                            </label>
+                            {{ form.full_name }}
+                            {{ form.full_name.errors }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-dark">
+                                Phone Number
+                            </label>
+                            {{ form.phone_number }}
+                            {{ form.phone_number.errors }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-dark">
+                                Email Address
+                            </label>
+                            {{ form.email }}
+                            {{ form.email.errors }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-dark">
+                                Password
+                            </label>
+                            {{ form.password }}
+                            {{ form.password.errors }}
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark w-100 rounded-3 py-2 fw-semibold">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="text-secondary small mb-0">
+                            By creating an account, you agree to our terms.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="text-center text-secondary small mt-4">
+                A simple and comfortable shopping experience.
+            </p>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
