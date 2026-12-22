@@ -17,7 +17,7 @@ class Product(models.Model):
     category= models.ForeignKey(Category , on_delete=models.CASCADE , related_name="product")
     name=  models.CharField(max_length=200)
     slug= models.SlugField()
-    #image= models.ImageField(upload_to="products_img/")
+    image= models.ImageField(upload_to="products_img/")
     description= models.TextField()
     price= models.IntegerField()
     available= models.BooleanField(default=True)
