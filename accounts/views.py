@@ -43,7 +43,7 @@ class UserRegisterationVerifyCodeView(View):
         form= self.verify_code(request.POST)
         if form.is_valid():
             cd= form.cleaned_data
-            if cd['code'] != code_instance.code and code_instance.created_at + :
+            if cd['code'] != code_instance.code and code_instance.created_at + timedelta(minutes= 2) <= timezone.now():
                 User.objects.create_user(user_session['phone_number'] , user_session['email'] ,
                                           user_session['full_name'] , user_session['password'])
 
