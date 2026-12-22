@@ -1,4 +1,5 @@
 from django.db import models
+from django.urls import reverse
 
 # Create your models here.
 
@@ -17,7 +18,7 @@ class Product(models.Model):
     category= models.ForeignKey(Category , on_delete=models.CASCADE , related_name="product")
     name=  models.CharField(max_length=200)
     slug= models.SlugField()
-    image= models.ImageField(upload_to="products_img/")
+    image= models.ImageField(upload_to="products_img/" , null=True , blank=True)
     description= models.TextField()
     price= models.IntegerField()
     available= models.BooleanField(default=True)
@@ -29,6 +30,9 @@ class Product(models.Model):
 
     def __str__(self):
         return self.name
+    
+    def get_absolute_url(self):
+        return reverse("home:product_detail" , args= [self.slug ,])
 
 
 
