@@ -133,7 +133,22 @@ MEDIA_URL= '/media/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-
-STORAGES= {
-    
+import os
+STORAGES = {
+    "default": {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "access_key": "f8e6a667-f90c-4bb8-ae78-0e22a68cbef3",
+            "secret_key": "72b1e7bd8de8d655fca2f9f6f3f659952b49d5ff7161c33807cbe5cd32c0ec08",
+            "endpoint_url": "https://s3.ir-central1.arvanstorage.ir",
+            "bucket_name": "ecommerce-platform",
+            "region_name": "ir-central1",
+            "signature_version": "s3v4",
+            "addressing_style": "path",
+            "file_overwrite": False,
+        }
+    },
+    "staticfiles": {
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
+    }
 }
