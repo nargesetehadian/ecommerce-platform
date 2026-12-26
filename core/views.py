@@ -19,3 +19,8 @@ class DeleteBucket(View):
     def get(self , request , key):
         tasks.delete_object_task.delay(key)
         messages.success(request , "bucket object deleted successfully")
+
+class DownloadBucket(View):
+    def get(self , request):
+        tasks.download_object_task.delay(key)
+        messages.success(request , "downloading bucket object successfully")
