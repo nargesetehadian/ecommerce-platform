@@ -14,3 +14,12 @@ class Bucket:
             ENDPOINT_URL= "https://s3.ir-central1.arvanstorage.ir",
 
         )
+
+    def get_objects(self):
+        result= self.conn.list_objects_v2(Bucket= "ecommerce-platform")
+        if result["KeyCount"]:
+            return result["Contents"]
+        return None
+    
+bucket= Bucket()
+
