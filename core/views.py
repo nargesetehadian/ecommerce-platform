@@ -2,6 +2,7 @@ from django.shortcuts import render
 from django.views import View
 from products.models import Product , Category
 from . import tasks
+from django.contrib import messages
 
 class HomeView(View):
     def get(self , request):
@@ -9,7 +10,12 @@ class HomeView(View):
         return render (request , 'core/home.html' , {'products':products})
 
 class BucketView(View):
-    remolate_name= "core/bucket.html"
+    template_name= "core/bucket.html"
     def get(self , request):
         objects= tasks.get_all_bucket_objects()
         return render(request , self.template_name , {'objects':objects})
+
+class DeleteBucket(View):
+    def get(self , request , key):
+        tasks.delete_object_task.delay(key)
+        messages.success(request , "bucket object deleted successfully")

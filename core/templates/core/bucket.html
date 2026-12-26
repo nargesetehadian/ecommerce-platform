@@ -19,7 +19,6 @@
                             <th>#</th>
                             <th>نام فایل</th>
                             <th>حجم فایل</th>
-                            <th class="text-center">عملیات</th>
                         </tr>
                     </thead>
 
@@ -27,40 +26,14 @@
                         {% for obj in objects %}
                         <tr>
                             <td>{{ forloop.counter }}</td>
-
-                            <td class="fw-medium">
-                                {{ obj.key }}
-                            </td>
-
-                            <td>
-                                {{ obj.size|filesizeformat }}
-                            </td>
-
-                            <td class="text-center">
-                                <div class="d-flex justify-content-center gap-2">
-
-                                    <a href="{% url 'download_object' obj.key %}"
-                                       class="btn btn-sm btn-outline-primary">
-                                        دانلود
-                                    </a>
-
-                                    <form method="POST"
-                                          action="{% url 'delete_object' obj.key %}"
-                                          onsubmit="return confirm('از حذف این فایل مطمئن هستید؟');">
-                                        {% csrf_token %}
-                                        <button type="submit"
-                                                class="btn btn-sm btn-outline-danger">
-                                            حذف
-                                        </button>
-                                    </form>
-
-                                </div>
-                            </td>
+                            <td class="fw-medium">{{ obj.Key }}</td>
+                            <td>{{ obj.Size|filesizeformat }}</td>
+                            <td><a href="{% url 'home:delete_bucket' key=obj.Key %}">delete</a></td>
                         </tr>
 
                         {% empty %}
                         <tr>
-                            <td colspan="4" class="text-center py-5 text-muted">
+                            <td colspan="3" class="text-center py-5 text-muted">
                                 هیچ فایلی در باکت وجود ندارد.
                             </td>
                         </tr>
