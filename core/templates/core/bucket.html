@@ -29,6 +29,7 @@
                             <td class="fw-medium">{{ obj.Key }}</td>
                             <td>{{ obj.Size|filesizeformat }}</td>
                             <td><a href="{% url 'home:delete_bucket' key=obj.Key %}">delete</a></td>
+                            <td><a href="{% url 'home:download_bucket' key=obj.Key %}">download</a></td>
                         </tr>
 
                         {% empty %}
