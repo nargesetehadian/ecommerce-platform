@@ -24,7 +24,7 @@ class User(AbstractBaseUser , PermissionsMixin):
 
 
 class otp_Code(models.Model):
-    phone_number= models.CharField(max_length=11)
+    phone_number= models.CharField(max_length=11 , unique=True)
     code= models.PositiveSmallIntegerField()
     created_at= models.DateTimeField(auto_now=True)
 
