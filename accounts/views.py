@@ -1,7 +1,7 @@
 from django.shortcuts import render , redirect 
 from django.views import View 
 import random
-from . forms import RegisterForm , VerifyCode
+from . forms import RegisterForm , VerifyCode , LoginForm
 from utils import send_otp_code
 from .models import otp_Code , User
 from django.contrib import  messages
@@ -57,8 +57,11 @@ class UserRegisterationVerifyCodeView(View):
 
                 
 class UserLogin(View):
+    login_form= LoginForm
+    login_template= "accounts/login.html"
     def get(self , request):
-        pass
+        form= self.login_form()
+        return render (request , self.login_template , {'form':form})
 
     def post(self , request):
         pass
