@@ -54,3 +54,7 @@ class RegisterForm(forms.Form):
 
 class VerifyCode(forms.Form):
     code= forms.CharField(max_length=4)
+
+class LoginForm(forms.Form):
+    phone= forms.CharField(max_length=11)
+    password= forms.CharField()

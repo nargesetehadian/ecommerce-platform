@@ -7,6 +7,8 @@ from .models import otp_Code , User
 from django.contrib import  messages
 from django.utils import timezone
 from datetime import timedelta
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth import login , logout, authenticate
 # Create your views here.
 
 class RegisterView(View):
@@ -54,5 +56,18 @@ class UserRegisterationVerifyCodeView(View):
                 return redirect("accounts:register")
 
                 
+class UserLogin(View):
+    def get(self , request):
+        pass
+
+    def post(self , request):
+        pass
+
+class UserLogout(LoginRequiredMixin , View):
+    def get(self , request):
+        logout(request)
+        messages.success(request , "you are loged out successfully")
+        return redirect ('home:home')
+
 
 
