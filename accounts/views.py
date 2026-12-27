@@ -59,18 +59,30 @@ class UserRegisterationVerifyCodeView(View):
 class UserLogin(View):
     login_form= LoginForm
     login_template= "accounts/login.html"
+
     def get(self , request):
         form= self.login_form()
         return render (request , self.login_template , {'form':form})
 
     def post(self , request):
-        pass
+        form= self.login_form(request.POST)
+        if form.is_valid():
+            cd= form.cleaned_data()
+            user= authenticate(request , phone_number= cd["form"] , password= cd["password"])
+            if user is not None:
+                login(request , user)
+                messages.success(request , "you are logged in.")
+                return redirect ('home:home')
+            else:
+                messages.error(request , "your data is wrong")
+        return render (request , self.login_template , {'form':form})
 
 class UserLogout(LoginRequiredMixin , View):
     def get(self , request):
         logout(request)
         messages.success(request , "you are loged out successfully")
         return redirect ('home:home')
+
 
 
 
