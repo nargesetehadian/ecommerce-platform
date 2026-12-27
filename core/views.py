@@ -3,13 +3,15 @@ from django.views import View
 from products.models import Product , Category
 from . import tasks
 from django.contrib import messages
+from utils import IsAdminUserMixin
+
 
 class HomeView(View):
     def get(self , request):
         products= Product.objects.filter(available=True)
         return render (request , 'core/home.html' , {'products':products})
 
-class BucketView(View):
+class BucketView(IsAdminUserMixin , View):
     template_name= "core/bucket.html"
     def get(self , request):
         objects= tasks.get_all_bucket_objects()
