@@ -56,5 +56,14 @@ class VerifyCode(forms.Form):
     code= forms.CharField(max_length=4)
 
 class LoginForm(forms.Form):
-    phone= forms.CharField(max_length=11)
-    password= forms.CharField()
+    phone= forms.CharField(max_length=11,
+                           widget=forms.TextInput(attrs={
+                            'class': 'form-control rounded-3 py-2',
+                            'placeholder': 'Enter your username',
+        }))
+    password= forms.CharField(
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control rounded-3 py-2',
+            'placeholder': 'Enter your password',
+        })
+    )

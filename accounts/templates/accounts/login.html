@@ -1,9 +1,38 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<form action="" method="post">
-    {{form}}
-    <button class="btn btn-primary">login</button>
 
-</form>
+<div class="container min-vh-100 d-flex justify-content-center align-items-center py-5">
+
+    <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 w-100" style="max-width: 450px;">
+
+        <div class="text-center mb-4">
+
+            <h2 class="fw-bold text-dark mb-2">Welcome Back</h2>
+            <p class="text-secondary mb-0">Sign in to your account</p>
+        </div>
+
+        <form action="" method="post">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-3 fw-semibold shadow-sm">
+                Login
+                <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-secondary">
+                Secure access to your account
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
