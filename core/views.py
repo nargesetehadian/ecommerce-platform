@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render , redirect
 from django.views import View
 from products.models import Product , Category
 from . import tasks
@@ -19,8 +19,11 @@ class DeleteBucket(View):
     def get(self , request , key):
         tasks.delete_object_task.delay(key)
         messages.success(request , "bucket object deleted successfully")
+        return redirect("home:bucket")
+
 
 class DownloadBucket(View):
     def get(self , request , key):
         tasks.download_object_task.delay(key)
         messages.success(request , "downloading bucket object successfully")
+        return redirect("home:bucket")
