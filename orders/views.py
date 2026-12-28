@@ -7,7 +7,9 @@ from . forms import CartAddForm
 # Create your views here.
 class CartView(View):
     def get(self , request):
-        return render(request , 'orders/cart.html')
+        cart= Cart(request)
+
+        return render(request , 'orders/cart.html' , {'cart':cart})
 
 class CartAddView(View):
     def post(self , request , product_id):
