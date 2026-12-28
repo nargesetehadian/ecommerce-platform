@@ -3,7 +3,7 @@ from django.views import View
 import random
 from . forms import RegisterForm , VerifyCode , LoginForm
 from utils import send_otp_code
-from .models import otp_Code , User
+from .models import otp_Code , User 
 from django.contrib import  messages
 from django.utils import timezone
 from datetime import timedelta

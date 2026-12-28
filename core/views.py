@@ -9,7 +9,8 @@ from utils import IsAdminUserMixin
 class HomeView(View):
     def get(self , request):
         products= Product.objects.filter(available=True)
-        return render (request , 'core/home.html' , {'products':products})
+        categories= Category.objects.all()
+        return render (request , 'core/home.html' , {'products':products , 'categories':categories})
 
 class BucketView(IsAdminUserMixin , View):
     template_name= "core/bucket.html"
