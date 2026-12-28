@@ -21,4 +21,11 @@ class CartAddView(View):
 
         return redirect ('orders:cart')
 
+class CartRemoveView(View):
+    def get(self , request , product_id):
+        product= Product.objects.get(id= product_id)
+        cart= Cart()
+        cart.remove(product)
+        return redirect ('orders:cart')
+
         
