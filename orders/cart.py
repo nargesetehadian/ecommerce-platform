@@ -14,7 +14,7 @@ class Cart:
         products= Product.objects.filter(id__in= product_ids)
         cart= self.cart.copy()
         for product in products:
-            cart[str(products.id)]['product']= product
+            cart[str(product.id)]['product']= product
 
         for item in cart.values():
             item['total_price']= int(item['price']) * item['quantity']
@@ -29,3 +29,6 @@ class Cart:
 
     def save(self):
         self.session.modified= True
+
+    def get_total_price(self):
+        return sum(int(item['price']) * item['quantity'] for item in self.cart.values())
