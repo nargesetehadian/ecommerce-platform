@@ -14,7 +14,7 @@ class User(AbstractBaseUser , PermissionsMixin):
     REQUIRED_FIELDS= ('email' , 'full_name')
 
     def __str__(self):
-        return self.full_name
+        return f"{self.full_name} , {self.phone_number}"
 
     def has_perm(self, perm, obj = None):
         return True
