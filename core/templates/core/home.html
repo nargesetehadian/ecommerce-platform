@@ -83,77 +83,96 @@
         </div>
     </section>
 
+<section class="bg-light py-5">
+    <div class="container py-4">
 
-    <!-- Categories Section -->
-    <section class="bg-light py-5">
-        <div class="container py-4">
+        <div class="text-center mb-5">
+            <span class="text-warning fw-bold small">
+                EXPLORE BY CATEGORY
+            </span>
+            <h2 class="display-5 fw-bold mt-2">Our Categories</h2>
+            <p class="text-muted">
+                Find your perfect flavor.
+            </p>
+        </div>
 
-            <div class="text-center mb-5">
-                <span class="text-warning fw-bold small">
-                    EXPLORE BY CATEGORY
-                </span>
+        <div class="row g-4">
 
-                <h2 class="display-5 fw-bold mt-2">
-                    Our Categories
-                </h2>
+            {% for category in categories %}
 
-                <p class="text-muted">
-                    Find the perfect flavor for your taste.
-                </p>
-            </div>
+                <div class="col-12 col-md-6 col-lg-4">
 
-            <div class="row g-4">
+                    <div class="card border-0 shadow-sm rounded-4 h-100">
+                        <div class="card-body p-4">
 
-                {% for category in categories %}
+                            <a href="{{ category.get_absolute_url }}"
+                               class="text-decoration-none">
 
-                    <div class="col-6 col-md-4 col-lg-3">
-
-                        <a href="{{ category.get_absolute_url }}"
-                           class="text-decoration-none">
-
-                            <div class="card border-0 shadow-sm rounded-4 h-100 text-center overflow-hidden">
-
-                                <div class="card-body p-4">
-
-                                    <div class="bg-dark text-warning rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
-                                         style="width: 65px; height: 65px;">
-                                        <span class="fs-3">☕</span>
+                                <div class="d-flex align-items-center mb-4">
+                                    <div class="bg-dark text-warning rounded-3
+                                                d-flex align-items-center justify-content-center me-3"
+                                         style="width:60px;height:60px;">
+                                        <span class="fs-2">☕</span>
                                     </div>
 
-                                    <h5 class="fw-bold text-dark mb-2">
+                                    <h5 class="fw-bold text-dark mb-0">
                                         {{ category.name }}
                                     </h5>
-
-                                    <span class="small text-muted">
-                                        Explore Collection →
-                                    </span>
-
                                 </div>
 
-                            </div>
+                            </a>
 
-                        </a>
+                            {% with children=category.subcategories.all %}
+                                {% if children %}
 
-                    </div>
+                                    <div class="border-top pt-3">
 
-                {% empty %}
+                                        <p class="small text-muted fw-semibold mb-3">
+                                            SUBCATEGORIES
+                                        </p>
 
-                    <div class="col-12">
-                        <div class="bg-white rounded-4 p-5 text-center shadow-sm">
-                            <h5 class="fw-bold">No Categories Available</h5>
-                            <p class="text-muted mb-0">
-                                New categories are coming soon.
-                            </p>
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            {% for subcategory in children %}
+
+                                                <a href="{{ subcategory.get_absolute_url }}"
+                                                   class="badge rounded-pill bg-light text-dark border
+                                                          text-decoration-none px-3 py-2 fw-normal">
+
+                                                    {{ subcategory.name }}
+                                                    <span class="text-warning">→</span>
+
+                                                </a>
+
+                                            {% endfor %}
+
+                                        </div>
+                                    </div>
+
+                                {% endif %}
+                            {% endwith %}
+
+                            <a href="{{ category.get_absolute_url }}"
+                               class="btn btn-dark rounded-pill w-100 mt-4">
+                                Explore Collection →
+                            </a>
+
                         </div>
                     </div>
 
-                {% endfor %}
+                </div>
 
-            </div>
+            {% empty %}
+
+                <div class="col-12 text-center">
+                    <p class="text-muted">No categories available.</p>
+                </div>
+
+            {% endfor %}
 
         </div>
-    </section>
-
+    </div>
+</section>
 
     <!-- Products Section -->
     <section id="products" class="py-5">

@@ -6,16 +6,20 @@ from django.urls import reverse
 class Category(models.Model):
     name= models.CharField(max_length=200)
     slug= models.SlugField(unique=True)
-
+    sub_category= models.ForeignKey('self' , on_delete=models.CASCADE , related_name= "scategory" , blank=True , null=True)
+    is_sub= models.BooleanField(default=False)
     class Meta:
         ordering= ["name"]
 
     def __str__(self):
         return f"{self.name}"
 
+    def get_absolute_url(self):
+        return reverse('home:category_filter' , args=[self.slug ,])
+
 
 class Product(models.Model):
-    category= models.ForeignKey(Category , on_delete=models.CASCADE , related_name="product")
+    category= models.ManyToManyField(Category , related_name="product")
     name=  models.CharField(max_length=200)
     slug= models.SlugField()
     image= models.ImageField(upload_to="products_img/" , null=True , blank=True)
