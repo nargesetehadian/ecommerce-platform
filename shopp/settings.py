@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     'accounts',
     'products',
     'core',
+    'orders',
     'storages',
     'django_celery_beat',
 

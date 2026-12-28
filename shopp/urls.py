@@ -22,5 +22,6 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('' , include('core.urls') , name= "core"),
     path('accounts/' , include('accounts.urls') , name= "accounts"),
+    path('orders/' , include('orders.urls') , name= "orders"),
     path('products/' , include('products.urls') , name= "products"),
 ] +static(settings.MEDIA_URL , document_root=settings.MEDIA_ROOT)   #only development
