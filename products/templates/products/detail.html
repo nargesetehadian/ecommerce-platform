@@ -4,7 +4,7 @@
 
 <p>{{product.name}}</p>
 
-<form action="" method="get">
+<form action="{% url 'orders:cart_add' , product.id %}" method="get">
     {% csrf_token %}
     {{form}}
     <button class="btn btn-info">submit</button>
