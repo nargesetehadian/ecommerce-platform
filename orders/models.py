@@ -1,14 +1,34 @@
 from django.db import models
 from accounts.models import User
+from products.models import Product
 
 class Order(models.Model):
-     user= models.ForeignKey(User , on_delete= models.CASCADE , related_name= "orders")
-     paid= models.BooleanField(default= False)
-     created_at= models.DateTimeField(auto_now_add=True)
-     updated_at= models.DateTimeField(auto_now=True)
+    user= models.ForeignKey(User , on_delete= models.CASCADE , related_name= "orders")
+    paid= models.BooleanField(default= False)
+    created_at= models.DateTimeField(auto_now_add=True)
+    updated_at= models.DateTimeField(auto_now=True)
 
-     class Meta:
+    class Meta:
           ordering= ['paid' , "-updated_at"]
 
-     def __str__(self):
+    def __str__(self):
           return f"{self.user}"
+
+    def get_total_price(self):
+          return sum(item.get_cost() for item in self.OrderItem.all())
+          
+
+class OrderItem(models.Model):
+     order= models.ForeignKey(Order , on_delete= models.CASCADE , related_name= "order_item")
+     product= models.ForeignKey(Product , on_delete= models.CASCADE)
+     price= models.PositiveIntegerField()
+     quantity= models.PositiveSmallIntegerField()
+
+     class Meta:
+          ordering= ['price']
+
+     def __str__(self):
+          return f"{self.oorder}-{self.product}"
+
+     def get_cost(self):
+          return self.price * self.quantity
