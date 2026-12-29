@@ -3,7 +3,8 @@ from django.views import View
 from .cart import Cart
 from products.models import Product
 from . forms import CartAddForm
-
+from . models import Order , OrderItem
+from django.contrib.auth.mixins import LoginRequiredMixin
 # Create your views here.
 class CartView(View):
     def get(self , request):
@@ -28,4 +29,16 @@ class CartRemoveView(View):
         cart.remove(product)
         return redirect ('orders:cart')
 
-        
+class CreateOrderView(View):
+    def get(self , request):
+        cart= Cart()
+        order= Order.objects.create(user= request.user)
+        for item in cart:
+            OrderItem.objects.create(product= item['product'] , price= item['price'] , quantity= item['quantity'])
+        cart.clear()
+        return redirect ('orders:order_detail')
+
+class OrderDetailView(LoginRequiredMixin , View):
+    def get(self , request , order_id):
+        order=  Order.objects.get(id=order_id)
+        return render(request , 'orders/order.html' , {'order':order})
