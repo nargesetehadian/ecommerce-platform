@@ -1,13 +1,174 @@
 {% extends 'base.html' %}
 
+{% block title %}{{ product.name }} | Maison{% endblock %}
+
 {% block content %}
 
-<p>{{product.name}}</p>
+<main class="container py-5" dir="ltr">
 
-<form action="{% url 'orders:add_cart'  product.id %}" method="post">
-    {% csrf_token %}
-    {{form}}
-    <button class="btn btn-info">submit</button>
-</form>
+    <!-- Breadcrumb -->
+    <div class="mb-4">
+        <a href="{% url 'home:home' %}"
+           class="text-muted text-decoration-none small">
+            Home
+        </a>
+        <span class="text-muted mx-2">/</span>
+        <span class="small fw-semibold">{{ product.name }}</span>
+    </div>
+
+    <div class="row g-5 align-items-center">
+
+        <!-- Product Image -->
+        <div class="col-lg-6">
+
+            <div class="ratio ratio-1x1 bg-white rounded-4 shadow-sm overflow-hidden">
+
+                {% if product.image %}
+                    <img src="{{ product.image.url }}"
+                         alt="{{ product.name }}"
+                         class="w-100 h-100 object-fit-cover">
+                {% else %}
+                    <div class="d-flex align-items-center justify-content-center">
+                        <i class="bi bi-cup-hot display-1 text-warning"></i>
+                    </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Product Information -->
+        <div class="col-lg-6">
+
+            <span class="text-warning fw-bold small">
+                MAISON · OUR COLLECTION
+            </span>
+
+            <h1 class="display-5 fw-bold mt-3 mb-4">
+                {{ product.name }}
+            </h1>
+
+            <!-- Categories -->
+            <div class="d-flex flex-wrap gap-2 mb-4">
+
+                {% for category in product.category.all %}
+                    <a href="{{ category.get_absolute_url }}"
+                       class="badge bg-light text-dark border rounded-pill
+                              text-decoration-none px-3 py-2 fw-normal">
+                        {{ category.name }}
+                    </a>
+                {% endfor %}
+
+            </div>
+
+            <p class="text-muted lh-lg mb-4">
+                {{ product.description }}
+            </p>
+
+            <hr class="my-4">
+
+            <!-- Price -->
+            <div class="mb-4">
+                <span class="text-muted small d-block mb-2">
+                    Product Price
+                </span>
+
+                <span class="fs-2 fw-bold text-dark">
+                    {{ product.price }}
+                </span>
+            </div>
+
+            <!-- Availability -->
+            {% if product.available %}
+
+                <div class="mb-4">
+                    <span class="text-success small fw-semibold">
+                        <i class="bi bi-check-circle-fill me-1"></i>
+                        Available in Stock
+                    </span>
+                </div>
+
+                <!-- Add To Cart -->
+                <form method="post"
+                      action="{% url 'orders:add_cart' product.id %}">
+
+                    {% csrf_token %}
+
+                    <div class="row g-3 align-items-end">
+
+                        <div class="col-4 col-md-3">
+
+                            <label for="quantity"
+                                   class="form-label small fw-semibold">
+                                Quantity
+                            </label>
+
+                            <input type="number"
+                                   name="quantity"
+                                   id="quantity"
+                                   class="form-control text-center py-2"
+                                   value="1"
+                                   min="1"
+                                   max="9"
+                                   required>
+
+                        </div>
+
+                        <div class="col-8 col-md-9">
+
+                            <button type="submit"
+                                    class="btn btn-dark rounded-pill w-100 py-2">
+                                <i class="bi bi-bag-plus me-2"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            {% else %}
+
+                <div class="alert alert-secondary border-0 rounded-3">
+                    <i class="bi bi-exclamation-circle me-2"></i>
+                    This product is currently unavailable.
+                </div>
+
+                <button class="btn btn-secondary rounded-pill w-100" disabled>
+                    Out of Stock
+                </button>
+
+            {% endif %}
+
+            <hr class="my-4">
+
+            <!-- Features -->
+            <div class="row g-3 text-muted small">
+
+                <div class="col-6">
+                    <i class="bi bi-award text-warning fs-5 me-2"></i>
+                    Premium Quality
+                </div>
+
+                <div class="col-6">
+                    <i class="bi bi-cup-hot text-warning fs-5 me-2"></i>
+                    Special Selection
+                </div>
+
+            </div>
+
+            <a href="{% url 'home:home' %}"
+               class="d-inline-block mt-4 text-dark text-decoration-none small">
+                <i class="bi bi-arrow-left me-2"></i>
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
 
 {% endblock %}
