@@ -1,5 +1,4 @@
-from cart import Cart
+from .cart import Cart
 
 def cart_context(request):
-    cart= request.session.get('cart' , {})
-    return {'cart_count':sum(cart.vaLues())}
+    return {'cart_count': Cart(request)}

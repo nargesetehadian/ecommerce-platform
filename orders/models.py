@@ -15,7 +15,7 @@ class Order(models.Model):
           return f"{self.user}"
 
     def get_total_price(self):
-          return sum(item.get_cost() for item in self.OrderItem.all())
+          return sum(item.get_cost() for item in self.order_item.all())
           
 
 class OrderItem(models.Model):
