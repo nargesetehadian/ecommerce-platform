@@ -3,13 +3,14 @@ from django.views import View
 from .cart import Cart
 from products.models import Product
 from . forms import CartAddForm , CopunApplyForm
-from . models import Order , OrderItem
+from . models import Order , OrderItem , Copun
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.conf import settings
 from shopp import settings
 from django.contrib import messages
 import requests
 import json
+import datetime
 
 # Create your views here.
 class CartView(View):
@@ -76,7 +77,7 @@ class OrderVerifyView(LoginRequiredMixin, View):
         zp_authority = request.GET.get("Authority")
         zp_status = request.GET.get("Status")
         if zp_status == "OK":
-            zp_req_headers = {'accept': 'application/json', 'content-type': 'application/json'}
+            zp_req_headers = {'accept' : 'application/json', 'content-type': 'application/json'}
             zp_req_data = {"merchant_id": settings.ZP_MERCHANT_ID,"amount": order.get_total_price(), "authority":zp_authority}
             zp_verity_req = requests.post(settings.ZP_API_VERIFY, data=json.dumps(zp_req_data), headers=zp_req_headers)
 
@@ -93,3 +94,16 @@ class OrderVerifyView(LoginRequiredMixin, View):
         else:
             messages.error(request, "Error, transaction aborted or something else is wrong..!", "danger")
             return redirect("home:home")
+
+class CopunApplyView(View):
+    copun_form= CopunApplyForm
+    def post(self , request , order_id):
+        now= datetime.datetime.now()
+        form=self.copun_form(request.POST)
+        if form.is_valid():
+            code= form.cleaned_data['code']
+            try:
+                copun= Copun.objects.get(code__exact= code , valid_from__lte=now , valid_to__gte=now , active= True)
+
+            except Copun.DoesNotExist:
+                messages.error(request , "this code does noot exit")

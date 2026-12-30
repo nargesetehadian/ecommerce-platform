@@ -11,4 +11,5 @@ urlpatterns= [
     path('create/' , views.CreateOrderView.as_view() , name= "create_order"),
     path('detail/<int:order_id>' , views.OrderDetailView.as_view() , name= "order_detail"),
     path('pay/<int:order_id>/' , views.OrderPayView.as_view() , name= "order_pay"),
+    path('apply/<int:order_id>/' , views.CopunApplyView.as_view() , name= "apply_copun")
 ]
