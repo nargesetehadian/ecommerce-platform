@@ -10,5 +10,5 @@ urlpatterns= [
     #orders
     path('create/' , views.CreateOrderView.as_view() , name= "create_order"),
     path('detail/<int:order_id>' , views.OrderDetailView.as_view() , name= "order_detail"),
-    path('')
+    path('pay/<int:order_id>/' , views.OrderPayView.as_view() , name= "order_pay"),
 ]
