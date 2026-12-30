@@ -9,6 +9,7 @@ class Order(models.Model):
     paid= models.BooleanField(default= False)
     created_at= models.DateTimeField(auto_now_add=True)
     updated_at= models.DateTimeField(auto_now=True)
+    discount= models.IntegerField(blank=True , null= True , default= None)
 
     class Meta:
           ordering= ['paid' , "-updated_at"]
@@ -18,6 +19,7 @@ class Order(models.Model):
 
     def get_total_price(self):
           return sum(item.get_cost() for item in self.order_item.all())
+          if self.
           
 
 class OrderItem(models.Model):

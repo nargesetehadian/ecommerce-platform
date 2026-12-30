@@ -107,3 +107,4 @@ class CopunApplyView(View):
 
             except Copun.DoesNotExist:
                 messages.error(request , "this code does noot exit")
+                return redirect('orders:order_detail' , order_id)
