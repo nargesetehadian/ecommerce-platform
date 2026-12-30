@@ -55,7 +55,7 @@ class OrderPayView(LoginRequiredMixin , View):
         zp_req_headers={'accept': 'application/json' , 'content-type': 'application/json'}
         zp_request_data={
             "merchant_id": settings.ZP_MERCHANT_ID ,
-            "amount": order.get_total_price,
+            "amount": order.get_total_price(),
             "description": f"{order.user}-{order.created_at}",
             "metadata": {"mobile": f"{request.user.phone_number}" , "email": f"{request.user.email}"},
             "callback_url": "http://your-site.com/verify"

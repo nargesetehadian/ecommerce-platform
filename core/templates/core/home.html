@@ -2,153 +2,91 @@
 
 {% block content %}
 
-<main dir="ltr">
+<!-- Hero -->
+<section class="bg-dark text-white py-5">
+    <div class="container py-lg-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-4">
+                    THE ART OF COFFEE & TEA
+                </span>
+                <h1 class="display-3 fw-bold mb-4">
+                    Discover the <span class="text-warning">Perfect Blend.</span>
+                </h1>
+                <p class="lead text-white-50 mb-4">
+                    Carefully selected coffee beans and exceptional teas,
+                    crafted for unforgettable moments.
+                </p>
+                <a href="#products" class="btn btn-warning rounded-pill px-5 py-3">
+                    Explore Collection →
+                </a>
+            </div>
 
-    <!-- Hero Section -->
-    <section class="bg-dark text-light py-5">
-        <div class="container py-lg-5 py-4">
-            <div class="row align-items-center g-5">
-
-                <div class="col-lg-7">
-                    <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-4">
-                        THE ART OF COFFEE & TEA
-                    </span>
-
-                    <h1 class="display-3 fw-bold mb-4">
-                        Discover the
-                        <span class="text-warning">Perfect Blend.</span>
-                    </h1>
-
-                    <p class="lead text-white-50 mb-4">
-                        Carefully selected coffee beans and exceptional teas,
-                        crafted for unforgettable moments.
-                    </p>
-
-                    <a href="#products"
-                       class="btn btn-warning rounded-pill px-5 py-3 fw-semibold">
-                        Explore Collection →
-                    </a>
+            <div class="col-lg-5">
+                <div class="bg-white bg-opacity-10 rounded-5 p-5 text-center">
+                    <i class="bi bi-cup-hot display-1 text-warning"></i>
+                    <h2 class="fw-light mt-3">Brew Your Moment</h2>
+                    <p class="text-white-50 mb-0">Every cup tells a story.</p>
                 </div>
-
-                <div class="col-lg-5">
-                    <div class="bg-secondary bg-opacity-25 rounded-5 p-5 text-center">
-                        <div class="display-1 mb-3">☕</div>
-                        <h2 class="fw-light">Brew Your Moment</h2>
-                        <p class="text-white-50 mb-0">
-                            Every cup tells a story.
-                        </p>
-                        <div class="text-warning fs-3 mt-4">✦ ✦ ✦</div>
-                    </div>
-                </div>
-
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-
-    <!-- Features Section -->
-    <section class="container py-5">
-        <div class="row g-4 text-center py-3">
-
-            <div class="col-md-4">
-                <div class="p-4 h-100">
-                    <div class="fs-1 mb-3">☕</div>
-                    <h5 class="fw-bold">Premium Coffee</h5>
-                    <p class="text-muted mb-0">
-                        Rich flavors and carefully selected coffee beans.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="p-4 h-100">
-                    <div class="fs-1 mb-3">🍃</div>
-                    <h5 class="fw-bold">Fine Tea</h5>
-                    <p class="text-muted mb-0">
-                        Experience the aroma of exceptional teas.
-                    </p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="p-4 h-100">
-                    <div class="fs-1 mb-3">✧</div>
-                    <h5 class="fw-bold">Special Moments</h5>
-                    <p class="text-muted mb-0">
-                        Make every cup a memorable experience.
-                    </p>
-                </div>
-            </div>
-
+<!-- Features -->
+<section class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <i class="bi bi-cup-hot display-5 text-warning"></i>
+            <h5 class="fw-bold mt-3">Premium Coffee</h5>
+            <p class="text-muted">Rich flavors and selected coffee beans.</p>
         </div>
-    </section>
+        <div class="col-md-4">
+            <i class="bi bi-flower1 display-5 text-warning"></i>
+            <h5 class="fw-bold mt-3">Fine Tea</h5>
+            <p class="text-muted">Experience exceptional aromas and flavors.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-stars display-5 text-warning"></i>
+            <h5 class="fw-bold mt-3">Special Moments</h5>
+            <p class="text-muted">Make every cup a memorable experience.</p>
+        </div>
+    </div>
+</section>
 
+<!-- Categories -->
 <section class="bg-light py-5">
-    <div class="container py-4">
-
+    <div class="container">
         <div class="text-center mb-5">
-            <span class="text-warning fw-bold small">
-                EXPLORE BY CATEGORY
-            </span>
+            <span class="text-warning fw-bold small">EXPLORE BY CATEGORY</span>
             <h2 class="display-5 fw-bold mt-2">Our Categories</h2>
-            <p class="text-muted">
-                Find your perfect flavor.
-            </p>
+            <p class="text-muted">Find your perfect flavor.</p>
         </div>
 
         <div class="row g-4">
-
             {% for category in categories %}
-
-                <div class="col-12 col-md-6 col-lg-4">
-
+                <div class="col-md-6 col-lg-4">
                     <div class="card border-0 shadow-sm rounded-4 h-100">
                         <div class="card-body p-4">
-
                             <a href="{{ category.get_absolute_url }}"
-                               class="text-decoration-none">
-
-                                <div class="d-flex align-items-center mb-4">
-                                    <div class="bg-dark text-warning rounded-3
-                                                d-flex align-items-center justify-content-center me-3"
-                                         style="width:60px;height:60px;">
-                                        <span class="fs-2">☕</span>
-                                    </div>
-
-                                    <h5 class="fw-bold text-dark mb-0">
-                                        {{ category.name }}
-                                    </h5>
-                                </div>
-
+                               class="text-decoration-none d-flex align-items-center gap-3 mb-4">
+                                <span class="bg-dark text-warning rounded-3 p-3 fs-3">
+                                    <i class="bi bi-cup-hot"></i>
+                                </span>
+                                <h5 class="fw-bold text-dark mb-0">{{ category.name }}</h5>
                             </a>
 
                             {% with children=category.subcategories.all %}
                                 {% if children %}
-
-                                    <div class="border-top pt-3">
-
-                                        <p class="small text-muted fw-semibold mb-3">
-                                            SUBCATEGORIES
-                                        </p>
-
-                                        <div class="d-flex flex-wrap gap-2">
-
-                                            {% for subcategory in children %}
-
-                                                <a href="{{ subcategory.get_absolute_url }}"
-                                                   class="badge rounded-pill bg-light text-dark border
-                                                          text-decoration-none px-3 py-2 fw-normal">
-
-                                                    {{ subcategory.name }}
-                                                    <span class="text-warning">→</span>
-
-                                                </a>
-
-                                            {% endfor %}
-
-                                        </div>
+                                    <p class="small text-muted fw-semibold">SUBCATEGORIES</p>
+                                    <div class="d-flex flex-wrap gap-2">
+                                        {% for subcategory in children %}
+                                            <a href="{{ subcategory.get_absolute_url }}"
+                                               class="badge bg-light text-dark border rounded-pill px-3 py-2 text-decoration-none fw-normal">
+                                                {{ subcategory.name }}
+                                            </a>
+                                        {% endfor %}
                                     </div>
-
                                 {% endif %}
                             {% endwith %}
 
@@ -156,142 +94,81 @@
                                class="btn btn-dark rounded-pill w-100 mt-4">
                                 Explore Collection →
                             </a>
-
                         </div>
                     </div>
-
                 </div>
-
             {% empty %}
-
-                <div class="col-12 text-center">
-                    <p class="text-muted">No categories available.</p>
+                <div class="col-12 text-center text-muted">
+                    No categories available.
                 </div>
-
             {% endfor %}
-
         </div>
     </div>
 </section>
 
-    <!-- Products Section -->
-    <section id="products" class="py-5">
-        <div class="container py-4">
+<!-- Products -->
+<section id="products" class="container py-5">
+    <div class="text-center mb-5">
+        <span class="text-warning fw-bold small">OUR COLLECTION</span>
+        <h2 class="display-5 fw-bold mt-2">Explore Our Products</h2>
+        <p class="text-muted">Carefully selected flavors for every taste.</p>
+    </div>
 
-            <div class="text-center mb-5">
-                <span class="text-warning fw-bold small">
-                    OUR COLLECTION
-                </span>
-
-                <h2 class="display-5 fw-bold mt-2">
-                    Explore Our Products
-                </h2>
-
-                <p class="text-muted">
-                    Carefully selected flavors for every taste.
-                </p>
-            </div>
-
-            <div class="row g-4">
-
-                {% for product in products %}
-
-                    <div class="col-12 col-sm-6 col-lg-4">
-
-                        <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
-
-                            <a href="{{ product.get_absolute_url }}"
-                               class="text-decoration-none">
-
-                                {% if product.image %}
-
-                                    <img src="{{ product.image.url }}"
-                                         class="card-img-top img-fluid"
-                                         alt="{{ product }}">
-
-                                {% else %}
-
-                                    <div class="bg-light d-flex align-items-center justify-content-center py-5">
-                                        <span class="display-2">☕</span>
-                                    </div>
-
-                                {% endif %}
-
-                            </a>
-
-                            <div class="card-body p-4 d-flex flex-column">
-
-                                <h5 class="fw-bold mb-3 text-dark">
-                                    {{ product }}
-                                </h5>
-
-                                <p class="text-muted small">
-                                    Discover more about this product and find
-                                    your perfect blend.
-                                </p>
-
-                                <div class="mt-auto pt-3">
-                                    <a href="{{ product.get_absolute_url }}"
-                                       class="btn btn-dark rounded-pill w-100 py-2">
-                                        View Details →
-                                    </a>
-                                </div>
-
+    <div class="row g-4">
+        {% for product in products %}
+            <div class="col-sm-6 col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden">
+                    <a href="{{ product.get_absolute_url }}" class="text-decoration-none">
+                        {% if product.image %}
+                            <div class="ratio ratio-4x3">
+                                <img src="{{ product.image.url }}"
+                                     alt="{{ product }}"
+                                     class="w-100 h-100 object-fit-cover">
                             </div>
+                        {% else %}
+                            <div class="ratio ratio-4x3 bg-light">
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <i class="bi bi-cup-hot display-1 text-secondary"></i>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </a>
 
-                        </div>
-
+                    <div class="card-body p-4 d-flex flex-column">
+                        <h5 class="fw-bold">{{ product }}</h5>
+                        <p class="small text-muted">
+                            Discover your perfect blend.
+                        </p>
+                        <a href="{{ product.get_absolute_url }}"
+                           class="btn btn-dark rounded-pill mt-auto">
+                            View Details →
+                        </a>
                     </div>
-
-                {% empty %}
-
-                    <div class="col-12">
-                        <div class="bg-light rounded-4 p-5 text-center">
-                            <div class="display-3 mb-3">🍃</div>
-                            <h4 class="fw-bold">
-                                Our Collection Is Coming Soon
-                            </h4>
-                            <p class="text-muted mb-0">
-                                We're preparing something special for you.
-                            </p>
-                        </div>
-                    </div>
-
-                {% endfor %}
-
+                </div>
             </div>
-        </div>
-    </section>
+        {% empty %}
+            <div class="col-12 text-center bg-light rounded-4 p-5">
+                <i class="bi bi-flower1 display-3 text-warning"></i>
+                <h4 class="fw-bold mt-3">Our Collection Is Coming Soon</h4>
+                <p class="text-muted mb-0">We're preparing something special.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
 
-
-    <!-- Final CTA -->
-    <section class="container py-5">
-
-        <div class="bg-dark text-light rounded-5 p-4 p-md-5 text-center">
-
-            <div class="display-4 mb-3">☕</div>
-
-            <span class="text-warning fw-semibold small">
-                MORE THAN JUST A DRINK
-            </span>
-
-            <h2 class="display-5 fw-bold my-3">
-                Make Every Sip Special.
-            </h2>
-
-            <p class="text-white-50 mb-4">
-                Discover the flavors that turn ordinary moments into something special.
-            </p>
-
-            <a href="#products"
-               class="btn btn-warning rounded-pill px-5 py-3 fw-semibold">
-                Discover Your Favorite
-            </a>
-
-        </div>
-
-    </section>
-
-</main>
+<!-- CTA -->
+<section class="container py-5">
+    <div class="bg-dark text-white rounded-5 p-5 text-center">
+        <i class="bi bi-cup-hot display-4 text-warning"></i>
+        <p class="text-warning small fw-bold mt-3 mb-2">MORE THAN JUST A DRINK</p>
+        <h2 class="display-5 fw-bold">Make Every Sip Special.</h2>
+        <p class="text-white-50 my-4">
+            Discover the flavors that make ordinary moments special.
+        </p>
+        <a href="#products" class="btn btn-warning rounded-pill px-5 py-3">
+            Discover Your Favorite
+        </a>
+    </div>
+</section>
 
 {% endblock %}
