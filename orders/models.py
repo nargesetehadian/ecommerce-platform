@@ -1,6 +1,8 @@
 from django.db import models
 from accounts.models import User
 from products.models import Product
+from django.core. validators import MaxValueValidator , MinValueValidator
+
 
 class Order(models.Model):
     user= models.ForeignKey(User , on_delete= models.CASCADE , related_name= "orders")
@@ -32,3 +34,17 @@ class OrderItem(models.Model):
 
      def get_cost(self):
           return self.price * self.quantity
+
+
+class Copun(models.Model):
+     code= models.CharField(max_length=30 , unique= True)
+     valid_from= models.DateTimeField()
+     valid_to= models.DateTimeField()
+     discount= models.IntegerField(validators= [MaxValueValidator(90) , MinValueValidator(0)])
+     active= models.BooleanField(default=False)
+
+     def __str__(self):
+          return f"{self.code}"
+
+     
+

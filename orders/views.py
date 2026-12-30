@@ -2,7 +2,7 @@ from django.shortcuts import render , redirect
 from django.views import View
 from .cart import Cart
 from products.models import Product
-from . forms import CartAddForm
+from . forms import CartAddForm , CopunApplyForm
 from . models import Order , OrderItem
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.conf import settings
@@ -47,7 +47,8 @@ class CreateOrderView(View):
 class OrderDetailView(LoginRequiredMixin , View):
     def get(self , request , order_id):
         order=  Order.objects.get(id=order_id)
-        return render(request , 'orders/order.html' , {'order':order})
+        form= CopunApplyForm()
+        return render(request , 'orders/order.html' , {'order':order , 'form': form})
 
 class OrderPayView(LoginRequiredMixin , View):
     def get(self , request , order_id):
