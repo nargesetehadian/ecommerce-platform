@@ -5,6 +5,12 @@ from products.models import Product
 from . forms import CartAddForm
 from . models import Order , OrderItem
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.conf import settings
+from shopp import settings
+from django.contrib import messages
+import requests
+import json
+
 # Create your views here.
 class CartView(View):
     def get(self , request):
@@ -42,3 +48,47 @@ class OrderDetailView(LoginRequiredMixin , View):
     def get(self , request , order_id):
         order=  Order.objects.get(id=order_id)
         return render(request , 'orders/order.html' , {'order':order})
+
+class OrderPayView(LoginRequiredMixin , View):
+    def get(self , request , order_id):
+        order= Order.objects.get(id=order_id)
+        zp_req_headers={'accept': 'application/json' , 'content-type': 'application/json'}
+        zp_request_data={
+            "merchant_id": settings.ZP_MERCHANT_ID ,
+            "amount": order.get_total_price,
+            "description": f"{order.user}-{order.created_at}",
+            "metadata": {"mobile": f"{request.user.phone_number}" , "email": f"{request.user.email}"},
+            "callback_url": "http://your-site.com/verify"
+        }
+        zp_request= requests.post(settings.ZP_API_REQUEST , data= json.dumps(zp_request_data) , headers= zp_req_headers)
+        if zp_request.json()['data']['code'] == 100:
+            zp_authority= zp_request.json()['data']['authority']
+            return redirect(f"https://payment.zarinpal.com/pg/StartPay/{zp_authority}")
+        else:
+            messages.error(request , "something went wrong")
+            return redirect('home:home')
+
+class OrderVerifyView(LoginRequiredMixin, View):
+    def get(self, request):
+        order_id = request.session['order_pay']['order_id']
+        order = Order.objects.get(id=order_id)
+        zp_authority = request.GET.get("Authority")
+        zp_status = request.GET.get("Status")
+        if zp_status == "OK":
+            zp_req_headers = {'accept': 'application/json', 'content-type': 'application/json'}
+            zp_req_data = {"merchant_id": settings.ZP_MERCHANT_ID,"amount": order.get_total_price(), "authority":zp_authority}
+            zp_verity_req = requests.post(settings.ZP_API_VERIFY, data=json.dumps(zp_req_data), headers=zp_req_headers)
+
+            if len(zp_verity_req.json()["error"]) == 0 and zp_verity_req.json()["data"]["code"] == 100:
+                order.paid = True
+                order.save()
+                messages.success(request, "you paid successfully", "success")
+                return redirect("home:home")
+            else:
+                zp_error_code = zp_verity_req.json()["errors"]["code"]
+                zp_error_message = zp_verity_req.json()["errors"]["message"]
+                messages.error(request, f"Error {zp_error_code}, {zp_error_message}..!", "danger")
+                return redirect("home:home")
+        else:
+            messages.error(request, "Error, transaction aborted or something else is wrong..!", "danger")
+            return redirect("home:home")

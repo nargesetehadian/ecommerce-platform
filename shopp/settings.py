@@ -155,3 +155,7 @@ STORAGES = {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage",
     }
 }
+
+ZP_API_REQUEST= 'https://payment.zarinpal.com/pg/v4/payment/request.json'
+ZP_API_VERIFY='https://payment.zarinpal.com/pg/v4/payment/verify.json'
+ZP_MERCHANT_ID=''
