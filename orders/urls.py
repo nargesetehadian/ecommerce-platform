@@ -9,5 +9,6 @@ urlpatterns= [
     path('cart/remove/<int:product_id>/' , views.CartRemoveView.as_view() , name= "remove_cart"),
     #orders
     path('create/' , views.CreateOrderView.as_view() , name= "create_order"),
-    path('detail/<int:order_id>' , views.OrderDetailView.as_view() , name= "order_detail")
+    path('detail/<int:order_id>' , views.OrderDetailView.as_view() , name= "order_detail"),
+    path('')
 ]
