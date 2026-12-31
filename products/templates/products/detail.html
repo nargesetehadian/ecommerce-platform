@@ -31,7 +31,7 @@
                 {% endfor %}
             </div>
 
-            <p class="text-muted lh-lg">{{ product.description }}</p>
+            <p class="text-muted lh-lg">{{ product.description | safe}}</p>
 
             <h3 class="fw-bold my-4">{{ product.price }}</h3>
 

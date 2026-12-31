@@ -37,12 +37,17 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    #apps
     'accounts',
     'products',
     'core',
     'orders',
+
+    #tools
     'storages',
     'django_celery_beat',
+    'ckeditor'
 
 ]
 
@@ -156,6 +161,14 @@ STORAGES = {
     }
 }
 
+#zarinpal
 ZP_API_REQUEST= 'https://payment.zarinpal.com/pg/v4/payment/request.json'
 ZP_API_VERIFY='https://payment.zarinpal.com/pg/v4/payment/verify.json'
 ZP_MERCHANT_ID=''
+
+#ckeditor
+CKEDITOR_CONFIG= {
+    "default":{
+        "toolbar":"full"
+    }
+}
