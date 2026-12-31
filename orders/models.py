@@ -18,8 +18,11 @@ class Order(models.Model):
           return f"{self.user}"
 
     def get_total_price(self):
-          return sum(item.get_cost() for item in self.order_item.all())
-          if self.
+          total= sum(item.get_cost() for item in self.order_item.all())
+          if self.discount:
+               discount_price= (self.discount/100) * total
+               return total - discount_price
+          return total
           
 
 class OrderItem(models.Model):

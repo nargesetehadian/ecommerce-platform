@@ -14,17 +14,16 @@ class UserAdmin(BaseUserAdmin):
 
     fieldsets= [
         [None , {"fields": ["full_name" , "email" , "phone_number"]}],
-        ["permisions" , {"fields": ["is_active" , "is_admin" , "last_login" , "is_staff"]}]
+        ["permisions" , {"fields": ["is_active" , "is_admin" , "is_superuser" , "last_login" , "is_staff" , "groups" , "user_permissions"]}]
     ]
 
     add_fieldsets= [
         [None , {"fields": ["phone_number" , "full_name" , "email" , "password1" , "password2"]}]
     ]
-    filter_horizontal= []
+    filter_horizontal= ["groups" , "user_permissions"]
     ordering= ["full_name"]
     search_fields= ["full_name" , "phone_number"]
 
-admin.site.unregister(Group)
 admin.site.register(User , UserAdmin)
 
 @admin.register(otp_Code)
